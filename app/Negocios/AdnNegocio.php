@@ -1,5 +1,8 @@
 <?php
 namespace App\Negocios;
+use App\Persistencias\AdnPersistencia;
+use App\Modelos\Adn;
+use Exception;
 
 class AdnNegocio
 {
@@ -7,6 +10,12 @@ class AdnNegocio
     private const VALID_CHARS = ['A', 'T', 'C', 'G'];
     //El tamaño de las secuencias del ADN
     private const SEQ_LENGTH = 4;
+    private AdnPersistencia $persistencia;
+
+    public function __construct()
+    {
+        $this->persistencia = new AdnPersistencia();
+    }
 
     /**
      * hasMutation() valida sí el ADN tiene una mutación.
@@ -15,32 +24,44 @@ class AdnNegocio
      */
     public function hasMutation(array $secuenciaAdn): bool
     {
-        $this->validateADN($secuenciaAdn);
+        //Validar el formato de la secuencia del Adn
+        $this->validateFormatADN($secuenciaAdn);
+
+        //Validar que no existe la sencuencia en nuestra base de datos
+        $stringSequence = implode(',', $secuenciaAdn);
+
+        if ($this->validateAdnExists($stringSequence)) {
+            throw new Exception("La secuencia de ADN ya ha sido procesada anteriormente.", 409);
+        }
 
         $matrix = array_map('str_split', $secuenciaAdn);
         $n = count($matrix);
         $matches = 0;
+        $hasMutationResult = false;
 
         for ($row = 0; $row < $n; $row++) {
             for ($col = 0; $col < $n; $col++) {
-                $char = $matrix[$row][$col];
-
-                // Horizontal
+                // Horizontal, Vertical, Diagonales
                 if ($this->check($matrix, $row, $col, 0, 1)) $matches++;
-                // Vertical
                 if ($this->check($matrix, $row, $col, 1, 0)) $matches++;
-                // Diagonal
                 if ($this->check($matrix, $row, $col, 1, 1)) $matches++;
-                // Diagonal
                 if ($this->check($matrix, $row, $col, 1, -1)) $matches++;
 
                 if ($matches >= 2) {
-                    return true; // mutation detected early
+                    $hasMutationResult = true;
+                    break 2; // Salir de ambos bucles si ya detectamos mutación
                 }
             }
         }
 
-        return false;
+        //Persiste el Adn en la base de datos sí es correcta la validación
+        $adnModel = new Adn();
+        $adnModel->sequence = $stringSequence;
+        $adnModel->hasMutation = $hasMutationResult;
+
+        $this->persistencia->guardar($adnModel);
+
+        return $hasMutationResult;
     }
 
     /**
@@ -78,7 +99,7 @@ class AdnNegocio
      * @param array $secuenciaAdn secuencia de ADN a validar
      * @return void
      */
-    private function validateADN(array $secuenciaAdn): void
+    private function validateFormatADN(array $secuenciaAdn): void
     {
         $n = count($secuenciaAdn);
 
@@ -94,6 +115,12 @@ class AdnNegocio
             }
         }
     }
+
+    private function validateAdnExists(string $secuenciaAdn): bool
+    {
+        return $this->persistencia->existeSecuenciaAdn($secuenciaAdn);
+    }
+
 
 
 }
