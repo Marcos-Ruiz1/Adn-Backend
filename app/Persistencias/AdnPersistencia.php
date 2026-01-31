@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Persistencias;
+use App\Modelos\Adn;
 
 Class AdnPersistencia
 {
@@ -27,6 +28,25 @@ Class AdnPersistencia
     public function existeSecuenciaAdn(string $sequence): bool
     {
         return Adn::where('sequence', $sequence)->exists();
+    }
+
+    public function obtenerStats(): array
+    {
+        $stats = Adn::selectRaw('
+        SUM(CASE WHEN "hasMutation" = true THEN 1 ELSE 0 END) as count_mutations,
+        SUM(CASE WHEN "hasMutation" = false THEN 1 ELSE 0 END) as count_no_mutation
+    ')->first();
+
+        $countMutations = (int) $stats->count_mutations;
+        $countNoMutation = (int) $stats->count_no_mutation;
+
+        $total = $countMutations + $countNoMutation;
+
+        return [
+            'count_mutations' => $countMutations,
+            'count_no_mutation' => $countNoMutation,
+            'ratio' => $total > 0 ? $countMutations / $total : 0
+        ];
     }
 
 

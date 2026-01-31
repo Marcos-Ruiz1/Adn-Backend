@@ -11,4 +11,5 @@ Route::get('/health', function () {
 
 Route::post('/mutation', [AdnController::class, 'hasMutation']);
 
+Route::get('/stats', [AdnController::class, 'stats']);
 

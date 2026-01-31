@@ -121,6 +121,8 @@ class AdnNegocio
         return $this->persistencia->existeSecuenciaAdn($secuenciaAdn);
     }
 
-
+    public function obtenerStats(): array{
+        return $this->persistencia->obtenerStats();
+    }
 
 }

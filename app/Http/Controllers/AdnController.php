@@ -47,7 +47,8 @@ class AdnController extends Controller
         }
     }
 
-    /**public function stats(AdnPersistencia $adnNegocio){
-        $adnNegocio->obtenerStats();
-    }*/
+    public function stats(AdnNegocio $adnNegocio){
+        $stats = $adnNegocio->obtenerStats();
+        return response()->json($stats, 200);
+    }
 }
