@@ -12,10 +12,16 @@ class AdnController extends Controller
         // Validate input: array of strings
         $data = $request->validate([ 'adnSecuencia' => ['required', 'array'], ]);
 
-        $result = $adnNegocio->hasMutation($data['adnSecuencia']);
-
-        return response()->json([
-            'result' => $result
-        ]);
+        $hasMutation = $adnNegocio->hasMutation($data['adnSecuencia']);
+        if ($hasMutation) {
+            return response()->json(
+                ['message' => 'Mutation detected'],
+                200
+            );
+        }
+        return response()->json(
+            ['message' => 'No mutation detected'],
+            403
+        );
     }
 }
