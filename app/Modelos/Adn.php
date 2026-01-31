@@ -1,22 +1,12 @@
 <?php
 
+namespace App\Modelos;
 
-Class Adn{
+use Illuminate\Database\Eloquent\Model;
 
-    public int $id;
-    public bool $hasMutation;
-    public string $createdAt;
-    public array $sequence;
+class Adn extends Model
+{
 
-    public function __construct(
-        int $id,
-        bool $hasMutation,
-        string $createdAt,
-        array $sequence
-    ) {
-        $this->id = $id;
-        $this->hasMutation = $hasMutation;
-        $this->createdAt = $createdAt;
-        $this->sequence = $sequence;
-    }
+    // These are the columns Laravel is allowed to fill automatically
+    protected $fillable = ['sequence', 'hasMutation'];
 }
