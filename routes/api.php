@@ -13,3 +13,4 @@ Route::post('/mutation', [AdnController::class, 'hasMutation']);
 
 Route::get('/stats', [AdnController::class, 'stats']);
 
+Route::get('/list', [AdnController::class, 'list']);

@@ -16,7 +16,7 @@ class AdnController extends Controller
                 'adnSecuencia' => ['required', 'array'],
             ]);
 
-            $hasMutation = $adnNegocio->hasMutation($data['adnSecuencia']);
+            $hasMutation = $adnNegocio->esMutacion($data['adnSecuencia']);
             if ($hasMutation) {
                 return response()->json([
                     'message' => 'Mutation detected'
@@ -50,5 +50,10 @@ class AdnController extends Controller
     public function stats(AdnNegocio $adnNegocio){
         $stats = $adnNegocio->obtenerStats();
         return response()->json($stats, 200);
+    }
+
+    public function list(AdnNegocio $adnNegocio){
+        $listadosUltimosRegistros = $adnNegocio->obtenerUltimosListados();
+        return response()->json($listadosUltimosRegistros, 200);
     }
 }
