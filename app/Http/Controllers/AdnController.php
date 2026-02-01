@@ -8,6 +8,12 @@ use App\Persistencias\AdnPersistencia;
 
 class AdnController extends Controller
 {
+    /**
+     * Servicio para verificar si un ADN tiene mutación
+     * @param Request $request la secuencia del Adn a verificar
+     * @param AdnNegocio $adnNegocio inyección de la capa de negocio
+     * @return \Illuminate\Http\JsonResponse un json con status 200 o 403
+     */
     public function hasMutation(Request $request, AdnNegocio $adnNegocio)
     {
         try {
@@ -47,11 +53,21 @@ class AdnController extends Controller
         }
     }
 
+    /**
+     * Servicio para consultar las stats de los Adn's
+     * @param AdnNegocio $adnNegocio inyección de capa de negocio
+     * @return \Illuminate\Http\JsonResponse json con las stats
+     */
     public function stats(AdnNegocio $adnNegocio){
         $stats = $adnNegocio->obtenerStats();
         return response()->json($stats, 200);
     }
 
+    /**
+     * Servicio para consultar el listado de las últimas 10 peticiones
+     * @param AdnNegocio $adnNegocio inyección de capa de negocio
+     * @return \Illuminate\Http\JsonResponse json con la lista de las últimas 10 peticiones
+     */
     public function list(AdnNegocio $adnNegocio){
         $listadosUltimosRegistros = $adnNegocio->obtenerUltimosListados();
         return response()->json($listadosUltimosRegistros, 200);
