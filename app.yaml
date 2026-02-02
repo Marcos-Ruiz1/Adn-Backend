@@ -1,0 +1,20 @@
+runtime: php82
+
+env: standard
+
+handlers:
+  - url: /.*
+    script: auto
+
+env_variables:
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_KEY: "base64:Yk/vgFMXYl4Iv6bgX1Q9NVaQ/y68r1P7+wNbS7AIiQk=
+
+  DB_CONNECTION: pgsql
+  DB_HOST: "aws-0-us-west-2.pooler.supabase.com"
+  DB_PORT: "5432"
+  DB_DATABASE: "postgres"
+  DB_USERNAME: "postgres.kyjrayemoknvegjlboig"
+  DB_PASSWORD: "SDqe0btBFcXCuMpN"
+

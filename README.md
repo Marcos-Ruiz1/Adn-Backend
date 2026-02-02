@@ -15,6 +15,7 @@ consulta de las estadísticas generales sobre los ADN's analizados
 ### Backend
 - **Laravel**: Framework PHP para la API.
 - **PostgreSQL**: Base de datos para el almacenamiento de registros y estadísticas.
+- **SUPABASE**: Servicio en la nube donde estará hosteada la base de datos de PostgreSQL
 
 ## 🏛 Decisiones de Arquitectura
 
@@ -40,14 +41,14 @@ Para este proyecto se optó por una **Arquitectura de Capas**:
 - Servidor PostgreSQL
 
 ### Configuración del Backend
-1. Clonar el repositorio.
-2. Entrar a la carpeta del servidor: `cd backend-api`.
-3. Instalar dependencias: `composer install`.
-4. Configurar tus credenciales de base de datos en el `.env`.
-5. Generar la clave de aplicación: `php artisan key:generate`.
-6. Crear una base de datos en tu servidor PostgresSql
-7. Ejecutar migraciones: `php artisan migrate`.
-8. Iniciar servidor: `php artisan serve`.
+1. Clonar el repositorio. 
+2. Entrar a la carpeta del servidor: cd backend-api. 
+3. Instalar dependencias: composer install. 
+4. Configurar tus credenciales de base de datos en el .env. 
+5. Generar la clave de aplicación: php artisan key:generate. 
+6. Crear una base de datos en tu servidor PostgresSql 
+7. Ejecutar migraciones: php artisan migrate. 
+8. Iniciar servidor: php artisan serve
 
 ## 📑 Uso de la API
 
@@ -115,3 +116,13 @@ Para este proyecto se optó por una **Arquitectura de Capas**:
     }
     ]
   }
+
+## Observaciones
+La api no estará hosteada en ningún servicio de nube, debido a problemas de temas de billing con la tarjeta de mi banco,
+por ende esto lo sustituiré utilizando una base de datos en la nube utilizando **supabase.**
+- el errror que tenía era el siguiente:  
+  Please enter your numeric choice:  17
+
+'ERROR: (gcloud.app.create) INVALID_ARGUMENT: The project must have a billing account attached.'
+
+- Las credenciales las mantendré de uso personal de supabase por seguridad, pero se puede crear una base de datos local en postgreSQL

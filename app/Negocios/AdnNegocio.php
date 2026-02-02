@@ -109,7 +109,7 @@ class AdnNegocio
             }
 
             foreach (str_split($row) as $char) {
-                if (!in_array($char, self::VALID_CHARS, true)) {
+                if (!in_array(strtoupper($char), self::VALID_CHARS, true)) {
                     throw new InvalidArgumentException('Carácter invalido de ADN');
                 }
             }
